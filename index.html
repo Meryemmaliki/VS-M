@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+    /* -------------------------
+       GENERAL STYLES
+    ------------------------- */
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ffe6f0, #ffd1dc);
+        overflow: hidden;
+        text-align: center;
+        transition: background 0.5s ease;
+    }
+
+    h1 {
+        font-size: 3rem;
+        color: #d63384;
+        margin-bottom: 30px;
+        animation: fadeIn 1.5s ease;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    #yesBtn:hover {
+        background-color: #e6004c;
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background-color: white;
+        color: #ff4d6d;
+        border: 2px solid #ff4d6d;
+        position: relative;
+    }
+
+    #noBtn:hover {
+        transform: scale(0.95);
+    }
+
+    .message {
+        margin-top: 30px;
+        font-size: 1.8rem;
+        color: #b30059;
+        display: none;
+    }
+
+    /* -------------------------
+       HEART FLOATING BACKGROUND
+    ------------------------- */
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: float 10s linear infinite;
+        opacity: 0.6;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh) scale(1);
+        }
+        100% {
+            transform: translateY(-10vh) scale(1.5);
+        }
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    /* -------------------------
+       CONFETTI
+    ------------------------- */
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: red;
+        top: 0;
+        animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(100vh) rotate(720deg);
+            opacity: 0;
+        }
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 500px) {
+        h1 {
+            font-size: 2rem;
+        }
+
+        button {
+            font-size: 1rem;
+            padding: 12px 20px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1 id="title">Will you be my Valentine? 💖</h1>
+
+<div class="buttons">
+    <button id="yesBtn">YES 💘</button>
+    <button id="noBtn">NO 😢</button>
+</div>
+
+<div class="message" id="successMessage">
+    Yaaay! Best decision of your life 😌💍
+</div>
+
+<script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("successMessage");
+    const title = document.getElementById("title");
+
+    let noClickCount = 0;
+
+    const funnyTexts = [
+        "Are you sure? 🥺",
+        "Think again 😏",
+        "Wrong answer 😤",
+        "No is broken, try YES 😌",
+        "That button doesn’t work properly 👀"
+    ];
+
+    /* -------------------------
+       YES BUTTON FUNCTION
+    ------------------------- */
+    yesBtn.addEventListener("click", () => {
+        document.body.style.background = "linear-gradient(135deg, #ffccd5, #ff4d6d)";
+        title.style.display = "none";
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+        message.style.display = "block";
+        launchConfetti();
+    });
+
+    /* -------------------------
+       NO BUTTON FUNCTION
+    ------------------------- */
+    noBtn.addEventListener("click", () => {
+        if (noClickCount < funnyTexts.length) {
+            noBtn.innerText = funnyTexts[noClickCount];
+            noClickCount++;
+
+            // Random move
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = "absolute";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+
+            // Shrink effect
+            noBtn.style.transform = `scale(${1 - noClickCount * 0.1})`;
+
+        } else {
+            noBtn.style.display = "none";
+        }
+    });
+
+    /* -------------------------
+       CONFETTI FUNCTION
+    ------------------------- */
+    function launchConfetti() {
+        for (let i = 0; i < 100; i++) {
+            const confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+            confetti.style.left = Math.random() * window.innerWidth + "px";
+            confetti.style.backgroundColor = randomColor();
+            document.body.appendChild(confetti);
+
+            setTimeout(() => {
+                confetti.remove();
+            }, 3000);
+        }
+    }
+
+    function randomColor() {
+        const colors = ["#ff4d6d", "#ff99c8", "#ffffff", "#ffccd5"];
+        return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    /* -------------------------
+       FLOATING HEARTS
+    ------------------------- */
+    function createHearts() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 10000);
+    }
+
+    setInterval(createHearts, 800);
+
+</script>
+
+</body>
+</html>
